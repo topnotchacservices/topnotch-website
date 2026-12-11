@@ -6,6 +6,7 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import { useSiteContent } from "@/components/content-provider";
 import { trackContactFormSuccess } from "@/components/google-ads-tracking";
 import { ActionButton, SiteFooter, SiteHeader } from "@/components/site-shell";
+import { SMS_CONSENT_DISCLOSURE } from "@/lib/sms-consent";
 
 const serviceOptions = [
   "AC Repair",
@@ -35,6 +36,7 @@ const emptyForm = {
   preferredContact: "Phone",
   message: "",
   consent: false,
+  smsConsent: false,
   website: "",
   turnstileToken: "",
 };
@@ -122,6 +124,13 @@ export default function ContactPage() {
       setStatus({
         type: "error",
         text: "Please agree to be contacted before submitting your request.",
+      });
+      return;
+    }
+    if (form.preferredContact === "Text" && !form.smsConsent) {
+      setStatus({
+        type: "error",
+        text: "To request text messages, check the optional SMS consent box or choose Phone or Email instead.",
       });
       return;
     }
@@ -335,9 +344,9 @@ export default function ContactPage() {
                 />
               </label>
               <label className="text-sm font-bold text-[#082544]">
-                Email Address <span className="text-red-600" aria-hidden="true">*</span>
+                Email Address {form.preferredContact === "Email" ? <span className="text-red-600" aria-hidden="true">*</span> : <span className="font-normal text-slate-500">(optional)</span>}
                 <input
-                  required
+                  required={form.preferredContact === "Email"}
                   type="email"
                   value={form.email}
                   onChange={(event) => update("email", event.target.value)}
@@ -429,11 +438,26 @@ export default function ContactPage() {
                   onChange={(event) => update("consent", event.target.checked)}
                   className="mt-1 size-4 shrink-0 accent-sky-600"
                 />
-                I agree to be contacted by {content.companyName} about my request.
+                I agree that {content.companyName} may respond to my service request. Text messages require the separate optional consent below.
               </label>
-              <p className="text-sm leading-6 text-slate-600 sm:col-span-2">
-                Read our <Link href="/privacy" className="font-bold text-sky-700 underline">Privacy Notice</Link> for details about how we handle your request.
-              </p>
+              <fieldset className="rounded-lg border border-slate-200 bg-slate-50 p-4 sm:col-span-2" aria-describedby="sms-consent-details">
+                <legend className="px-1 text-sm font-bold text-[#082544]">Text message consent (optional)</legend>
+                <label className="flex items-start gap-3 text-sm leading-6 text-slate-700">
+                  <input
+                    type="checkbox"
+                    name="smsConsent"
+                    checked={form.smsConsent}
+                    onChange={(event) => update("smsConsent", event.target.checked)}
+                    className="mt-1 size-4 shrink-0 accent-sky-600"
+                  />
+                  <span>{SMS_CONSENT_DISCLOSURE}</span>
+                </label>
+                <p id="sms-consent-details" className="mt-3 text-sm leading-6 text-slate-600">
+                  Read our <Link href="/privacy" className="font-bold text-sky-700 underline">Privacy Policy</Link> and{" "}
+                  <Link href="/sms-terms" className="font-bold text-sky-700 underline">SMS Terms and Conditions</Link>.
+                  You may choose Phone or Email without signing up for SMS.
+                </p>
+              </fieldset>
               <div className="sm:col-span-2">
                 <div ref={turnstileContainer} aria-label="Security verification" />
               </div>

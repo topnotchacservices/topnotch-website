@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getSiteContent } from "@/lib/content-store";
 import { productionUrl } from "@/lib/seo";
 
-const publicRoutes = ["", "/about", "/ac-services", "/ac-installation", "/ac-maintenance", "/ac-repair", "/air-duct-cleaning", "/dryer-vent-cleaning", "/book-service", "/contact", "/service-areas"];
+const publicRoutes = ["", "/about", "/ac-services", "/ac-installation", "/ac-maintenance", "/ac-repair", "/air-duct-cleaning", "/dryer-vent-cleaning", "/book-service", "/contact", "/privacy", "/sms-terms", "/service-areas"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const content = await getSiteContent();
