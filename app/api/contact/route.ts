@@ -3,6 +3,7 @@ import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
 import { createClient } from "@supabase/supabase-js";
 import { Resend } from "resend";
+import { buildContactMessage } from "@/lib/sms-consent";
 
 const services = new Set([
   "AC Repair",
@@ -37,6 +38,7 @@ type ContactRequest = {
   preferredContact: string;
   message: string;
   consent: boolean;
+  smsConsent: boolean;
   turnstileToken: string;
   website?: string;
 };
@@ -103,13 +105,15 @@ export async function POST(request: Request) {
     preferredContact: text(body.preferredContact),
     message: text(body.message),
     consent: body.consent === true,
+    smsConsent: body.smsConsent === true,
     turnstileToken: text(body.turnstileToken),
   };
   if (
     !contact.firstName ||
     !contact.lastName ||
     contact.phone.replace(/\D/g, "").length < 10 ||
-    !/^\S+@\S+\.\S+$/.test(contact.email) ||
+    ((contact.preferredContact === "Email" || contact.email !== "") && !/^\S+@\S+\.\S+$/.test(contact.email)) ||
+    (contact.preferredContact === "Text" && !contact.smsConsent) ||
     !contact.address ||
     !contact.city ||
     !services.has(contact.serviceNeeded) ||
@@ -164,6 +168,7 @@ export async function POST(request: Request) {
     process.env.SUPABASE_URL!,
     process.env.SUPABASE_SERVICE_ROLE_KEY!,
   );
+  const recordedMessage = buildContactMessage(contact.message, contact.smsConsent, new Date().toISOString());
   const { error: databaseError } = await supabase
     .from("contact_leads")
     .insert({
@@ -175,7 +180,7 @@ export async function POST(request: Request) {
       city: contact.city,
       service_needed: contact.serviceNeeded,
       preferred_contact: contact.preferredContact,
-      message: contact.message,
+      message: recordedMessage,
       consent: contact.consent,
     });
   if (databaseError) {
@@ -198,9 +203,9 @@ export async function POST(request: Request) {
   ).emails.send({
     from: process.env.LEAD_NOTIFICATION_FROM!,
     to: [process.env.LEAD_NOTIFICATION_TO!],
-    replyTo: contact.email,
+    ...(contact.email ? { replyTo: contact.email } : {}),
     subject: `New ${contact.serviceNeeded} request from ${contact.firstName} ${contact.lastName}`,
-    text: `New service request\n\nName: ${contact.firstName} ${contact.lastName}\nPhone: ${contact.phone}\nEmail: ${contact.email}\nAddress: ${contact.address}, ${contact.city}\nService: ${contact.serviceNeeded}\nPreferred contact: ${contact.preferredContact}\nMessage: ${contact.message || "None"}`,
+    text: `New service request\n\nName: ${contact.firstName} ${contact.lastName}\nPhone: ${contact.phone}\nEmail: ${contact.email || "Not provided"}\nAddress: ${contact.address}, ${contact.city}\nService: ${contact.serviceNeeded}\nPreferred contact: ${contact.preferredContact}\n${recordedMessage}`,
   });
   if (emailError)
     return NextResponse.json(
