@@ -72,7 +72,7 @@ export default function Home() {
               <p className="mt-6 text-sm font-semibold text-sky-100">24/7 emergency service · Same-day appointments when available</p>
             </div>
             <div className="relative flex items-center justify-center bg-[#081d34] px-5 pb-6 sm:px-8 lg:px-0 lg:pb-0">
-              <Image src="/images/ac/ac-installation-hero.jpg" alt="HVAC technician checking a residential air conditioning system" width={1200} height={800} sizes="(min-width:1024px) 53vw, 100vw" preload className="h-auto w-full rounded-lg object-contain lg:rounded-none" />
+              <Image src="/images/home/top-notch-homepage-vans.webp" alt="Top Notch AC Services branded Mercedes Sprinter service vans" width={1200} height={912} sizes="(min-width:1024px) 53vw, 100vw" preload className="h-auto w-full rounded-lg object-contain lg:rounded-none" />
             </div>
           </div>
         </section>
