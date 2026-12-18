@@ -1,11 +1,23 @@
-import Link from "next/link";
 import Image from "next/image";
-import { ActionButton, PageHero, SiteFooter, SiteHeader } from "@/components/site-shell";
-import { regionOrder } from "@/data/service-areas";
+import { SiteHeader } from "@/components/site-shell";
+import { ServiceActions, ServiceFooter } from "@/components/service-conversion";
+import CityAreaDirectory from "@/components/city-area-directory";
 import { getSiteContent } from "@/lib/content-store";
 
 export default async function ServiceAreasPage() {
   const content = await getSiteContent();
   const visibleAreas = content.serviceAreas.filter((area) => area.enabled);
-  return <><SiteHeader /><main><PageHero eyebrow="SERVICE AREAS" title="Local service across Broward and South Florida." description="Top Notch AC Services is ready to help homeowners and businesses with cooling, duct cleaning and dryer vent service throughout the region." /><section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">{regionOrder.map((region) => { const areas = visibleAreas.filter((area) => area.region === region); return areas.length ? <section key={region} className="mt-12 first:mt-0"><h2 className="text-2xl font-black text-[#082544]">{region}</h2><div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">{areas.map((area) => <Link key={area.slug} href={`/service-areas/${area.slug}`} className="group relative flex min-h-36 items-center justify-center overflow-hidden rounded-xl border border-sky-100 bg-[#082544] px-4 text-center text-sm font-black text-white shadow-sm transition hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 active:translate-y-0"><Image src={`/images/service-areas/${area.slug}.jpg`} alt={`${area.name} service area`} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw" className="object-cover transition duration-300 group-hover:scale-105" /><span className="absolute inset-0 bg-[#062c55]/65" /><span className="relative drop-shadow">{area.name}</span></Link>)}</div></section> : null; })}<div className="mt-10"><ActionButton>Book Service</ActionButton></div></section></main><SiteFooter /></>;
+  return <>
+    <SiteHeader />
+    <main className="bg-white text-slate-900">
+      <section className="bg-[#102c4c] text-white">
+        <div className="mx-auto grid max-w-7xl items-center gap-6 px-5 py-9 sm:px-8 sm:py-14 lg:grid-cols-[1fr_.86fr]">
+          <div><h1 className="text-4xl font-black leading-tight tracking-tight sm:text-5xl">AC service across South Florida</h1><p className="mt-4 max-w-xl leading-7 text-slate-200">Find your city for local AC repair, installation, maintenance, air duct cleaning and dryer vent service. Book online or speak with our local office.</p><ServiceActions label="Book Online" className="mt-6" /></div>
+          <Image src="/images/home/top-notch-homepage-vans.webp" alt="Top Notch AC Services fleet" width={1200} height={912} sizes="(min-width:1024px) 45vw, 100vw" preload className="h-auto w-full rounded-xl" />
+        </div>
+      </section>
+      <CityAreaDirectory areas={visibleAreas} phone={content.phone} />
+    </main>
+    <ServiceFooter />
+  </>;
 }

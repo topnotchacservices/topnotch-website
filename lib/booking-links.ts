@@ -11,14 +11,19 @@ const serviceKeys = {
 
 export type BookableService = keyof typeof serviceKeys;
 
-export function bookingHref(service: BookableService): string {
-  return `/book-service?service=${service}`;
+export function bookingHref(service?: BookableService, citySlug?: string): string {
+  const query = new URLSearchParams();
+  if (service) query.set("service", service);
+  if (citySlug) query.set("city", citySlug);
+  const suffix = query.toString();
+  return suffix ? `/book-service?${suffix}` : "/book-service";
 }
 
-export function bookingDestination(service: unknown): string {
+export function bookingDestination(service: unknown, verifiedCity?: string): string {
   const url = new URL(bookingBase);
   if (typeof service === "string" && Object.hasOwn(serviceKeys, service)) {
     url.searchParams.set("service", serviceKeys[service as BookableService]);
   }
+  if (verifiedCity) url.searchParams.set("city", verifiedCity);
   return url.toString();
 }

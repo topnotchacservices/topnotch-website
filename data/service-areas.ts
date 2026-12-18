@@ -1,6 +1,6 @@
 import type { ServiceArea } from "@/data/content-types";
 
-const priorityAreas = new Set(["Pompano Beach", "Fort Lauderdale", "Deerfield Beach", "Coconut Creek", "Coral Springs", "Boca Raton", "Margate", "Oakland Park", "Tamarac", "Plantation", "Hollywood", "Davie", "Pembroke Pines", "Weston", "Miramar"]);
+const priorityAreas = new Set(["Pompano Beach", "Fort Lauderdale", "Deerfield Beach", "Coconut Creek", "Coral Springs", "Boca Raton", "Sunrise", "Margate", "Oakland Park", "Tamarac", "Plantation", "Hollywood", "Davie", "Pembroke Pines", "Weston", "Miramar"]);
 const groups: Record<ServiceArea["region"], string[]> = {
   "North Broward": ["Pompano Beach", "Deerfield Beach", "Coconut Creek", "Coral Springs", "Margate", "Oakland Park", "Lauderdale-by-the-Sea", "Lighthouse Point", "Parkland", "Hillsboro Beach", "Sea Ranch Lakes", "North Lauderdale", "Lauderhill", "Lauderdale Lakes"],
   "Central Broward": ["Fort Lauderdale", "Tamarac", "Sunrise", "Plantation", "Wilton Manors"],
@@ -16,6 +16,7 @@ const priorityIntros: Record<string, string> = {
   "Coconut Creek": "For Coconut Creek homeowners and businesses, we provide attentive AC repair, maintenance and indoor-air services focused on reliable everyday comfort.",
   "Coral Springs": "Our Coral Springs service visits start with careful diagnostics and clear recommendations, whether you need AC service, duct cleaning or dryer vent support.",
   "Boca Raton": "Top Notch provides Boca Raton homes, condos and businesses with detailed cooling, air-duct and dryer-vent service from a local South Florida team.",
+  "Sunrise": "Top Notch AC Services helps Sunrise homeowners and condo residents with cooling diagnostics, AC replacement, maintenance and professional air duct cleaning.",
   "Margate": "Margate customers can count on Top Notch for straightforward AC repairs, planned maintenance and airflow services that respect their property and time.",
   "Oakland Park": "We help Oakland Park property owners keep cooling systems, ductwork and dryer vents operating safely and efficiently through demanding South Florida weather.",
   "Tamarac": "Tamarac families and businesses receive honest guidance and professional service for AC concerns, cleaner indoor air and dryer vent performance.",

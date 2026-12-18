@@ -25,3 +25,11 @@ test("generic or unknown inputs cannot alter the destination or inject parameter
     assert.equal(bookingDestination(value), "https://top-notch-hvac-manager-release-20261013.onrender.com/book-online");
   }
 });
+
+test("city booking links preserve the service and verified city", () => {
+  assert.equal(bookingHref("ac-repair", "pompano-beach"), "/book-service?service=ac-repair&city=pompano-beach");
+  assert.equal(bookingHref(undefined, "boca-raton"), "/book-service?city=boca-raton");
+  const url = new URL(bookingDestination("ac-repair", "Pompano Beach"));
+  assert.equal(url.searchParams.get("service"), choices["ac-repair"]);
+  assert.equal(url.searchParams.get("city"), "Pompano Beach");
+});

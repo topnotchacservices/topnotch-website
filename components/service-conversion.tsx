@@ -9,21 +9,21 @@ import { bookingHref, type BookableService } from "@/lib/booking-links";
 const bookClass = "inline-flex min-h-12 items-center justify-center rounded-lg bg-[#b92335] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#91192a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-500";
 const callClass = "inline-flex min-h-12 items-center justify-center rounded-lg border border-[#12355b] bg-white px-5 py-3 text-sm font-bold text-[#102c4c] transition hover:bg-sky-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-500";
 
-export function ServiceActions({ service, label, className = "" }: { service: BookableService; label: string; className?: string }) {
+export function ServiceActions({ service, citySlug, label, className = "" }: { service?: BookableService; citySlug?: string; label: string; className?: string }) {
   const content = useSiteContent();
   return <div className={`flex flex-col gap-3 sm:flex-row sm:flex-wrap ${className}`}>
-    <Link href={bookingHref(service)} className={bookClass}>{label}</Link>
+    <Link href={bookingHref(service, citySlug)} className={bookClass}>{label}</Link>
     <a href={`tel:${content.phone.replace(/\D/g, "")}`} className={callClass}>Call {content.phone}</a>
   </div>;
 }
 
-export function ServiceFooter({ service }: { service: BookableService }) {
+export function ServiceFooter({ service, citySlug }: { service?: BookableService; citySlug?: string }) {
   const content = useSiteContent();
   return <>
     <div className="pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pb-0"><SiteFooter /></div>
     <nav aria-label="Quick service contact" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-slate-200 bg-white p-3 pb-[max(.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgba(0,0,0,.08)] md:hidden">
       <a className={callClass} href={`tel:${content.phone.replace(/\D/g,"")}`}>Call Office</a>
-      <Link className={bookClass} href={bookingHref(service)}>Book Online</Link>
+      <Link className={bookClass} href={bookingHref(service, citySlug)}>Book Online</Link>
     </nav>
   </>;
 }
