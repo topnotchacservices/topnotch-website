@@ -6,6 +6,24 @@ import type { NextConfig } from "next";
 const privateDocumentRoute = "/docs/:token([A-Za-z0-9_-]{43})";
 
 const nextConfig: NextConfig = {
+  // Preserve the requested path and query string when the legacy domains
+  // are connected to this project. DNS/email configuration is managed separately.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "topnotch-acservices\\.com" }],
+        destination: "https://www.topnotchdryerventcleaning.com/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www\\.topnotch-acservices\\.com" }],
+        destination: "https://www.topnotchdryerventcleaning.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     return [{
       source: privateDocumentRoute,
