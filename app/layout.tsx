@@ -21,7 +21,10 @@ const geistMono = Geist_Mono({
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getSiteContent();
-  return { metadataBase: new URL(productionUrl), title: { default: content.seo.title, template: `%s | ${content.companyName}` }, description: content.seo.description, alternates: { canonical: "/" }, openGraph: { type: "website", siteName: content.companyName, title: content.seo.title, description: content.seo.description, url: productionUrl }, twitter: { card: "summary_large_image", title: content.seo.title, description: content.seo.description } };
+  const title = content.seo.title === "Top Notch Dryer Vent Cleaning Inc | South Florida Dryer Vent Experts"
+    ? "AC Repair, Installation & Air Duct Cleaning in South Florida | Top Notch"
+    : content.seo.title;
+  return { metadataBase: new URL(productionUrl), title: { default: title, template: `%s | ${content.companyName}` }, description: content.seo.description, alternates: { canonical: "/" }, openGraph: { type: "website", siteName: content.companyName, title: title, description: content.seo.description, url: productionUrl }, twitter: { card: "summary_large_image", title: title, description: content.seo.description } };
 }
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
