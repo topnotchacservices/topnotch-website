@@ -20,7 +20,7 @@ export const defaultContent: EditableContent = {
   hero: siteContent.hero,
   familyMessage: siteContent.familyMessage,
   socialLinks: siteContent.socialLinks,
-  seo: { title: "Top Notch Dryer Vent Cleaning Inc | South Florida Dryer Vent Experts", description: "Dryer vent, air duct, and AC services for South Florida homes and businesses." },
+  seo: { title: "AC Repair, Installation & Air Duct Cleaning | Top Notch South Florida", description: "AC repair, installation, maintenance, air duct cleaning, duct sealing and dryer vent services in Pompano Beach, Fort Lauderdale and South Florida. Book online." },
   ctas: { primary: "Call Now", secondary: "Book Service" },
   services: homepageServices.map((service) => ({ ...service, description: "Professional service from a local South Florida team." })),
   serviceAreas: defaultServiceAreas,
