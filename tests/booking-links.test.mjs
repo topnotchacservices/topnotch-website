@@ -1,0 +1,27 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { bookingDestination, bookingHref } from "../lib/booking-links.ts";
+
+const choices = {
+  "ac-repair": "HVAC::Maintenance::Diagnostic Service Call",
+  "ac-installation": "HVAC::Maintenance::Ac Install estimate",
+  "air-duct-cleaning": "Air Duct Cleaning::Cleaning::Whole House Duct Cleaning",
+  "ac-maintenance": "HVAC::Maintenance::Preventive Maintenance",
+  "dryer-vent-cleaning": "Dryer Vent Cleaning::Cleaning::Standard Dryer Vent Cleaning",
+};
+
+test("every service-specific button redirects to its matching booking service", () => {
+  for (const [slug, key] of Object.entries(choices)) {
+    assert.equal(bookingHref(slug), "/book-service?service=" + slug);
+    const url = new URL(bookingDestination(slug));
+    assert.equal(url.origin, "https://top-notch-hvac-manager-release-20261013.onrender.com");
+    assert.equal(url.pathname, "/book-online");
+    assert.equal(url.searchParams.get("service"), key);
+  }
+});
+
+test("generic or unknown inputs cannot alter the destination or inject parameters", () => {
+  for (const value of [undefined, [], ["ac-repair", "air-duct-cleaning"], "constructor", "__proto__", "https://example.org", "ac-repair&service=other"]) {
+    assert.equal(bookingDestination(value), "https://top-notch-hvac-manager-release-20261013.onrender.com/book-online");
+  }
+});

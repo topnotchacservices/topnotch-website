@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useSiteContent } from "@/components/content-provider";
-import { ActionButton, SiteFooter, SiteHeader } from "@/components/site-shell";
+import { SiteHeader } from "@/components/site-shell";
+import { ServiceActions, ServiceFooter, ServiceQuestions, RelatedServices, RelatedServiceLink } from "@/components/service-conversion";
 
 const installationOptions = [
   {
@@ -49,6 +50,7 @@ const included = [
   "Airflow and temperature testing",
   "Duct and return-air evaluation when needed",
   "Final system operation review",
+  "Review applicable permit and inspection requirements",
 ];
 
 function InstallationHeroImage() {
@@ -80,15 +82,12 @@ export default function AcInstallationPage() {
               <div className="max-w-xl">
                 <p className="text-xs font-black tracking-[.16em] text-blue-700">AC INSTALLATION</p>
                 <h1 className="mt-4 text-4xl font-black leading-tight text-[#082544] sm:text-5xl">
-                  Professional AC installation built around your property.
+                  AC installation and replacement in South Florida.
                 </h1>
                 <p className="mt-5 text-base leading-7 text-slate-700">
                   Top Notch AC Services installs new central air conditioning, air handlers, heat pumps, and ductless systems for homes, condos, and businesses throughout South Florida.
                 </p>
-                <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                  <ActionButton>Request Installation Estimate</ActionButton>
-                  <ActionButton phone className="bg-[#082544] hover:bg-[#061c32]">Call {content.phone}</ActionButton>
-                </div>
+                <ServiceActions service="ac-installation" label="Request Installation Estimate" className="mt-7" />
                 <div className="mt-6 flex flex-wrap gap-3 text-xs font-bold text-slate-600">
                   <span>Licensed & Insured</span>
                   <span>•</span>
@@ -115,8 +114,7 @@ export default function AcInstallationPage() {
                   <Image src={image} alt={alt} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-contain p-3" />
                 </div>
                 <div className="p-6">
-                  <span className="grid size-10 place-items-center rounded-full bg-sky-50 text-lg font-black text-blue-700">+</span>
-                  <h3 className="mt-4 text-lg font-black text-[#082544]">{title}</h3>
+                  <h3 className=" text-lg font-black text-[#082544]">{title}</h3>
                   <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
                 </div>
               </article>
@@ -170,6 +168,17 @@ export default function AcInstallationPage() {
           </div>
         </section>
 
+        <section className="mx-auto grid max-w-7xl gap-6 px-5 py-12 sm:px-8 sm:py-16 md:grid-cols-2">
+          <article className="rounded-xl border border-slate-200 p-6 sm:p-8"><h2 className="text-2xl font-black text-[#082544]">Repair or replace?</h2><p className="mt-3 leading-7 text-slate-600">Repeated repairs, aging equipment, comfort problems and rising operating costs are reasons to consider a replacement. We evaluate your existing system first and explain available options.</p><RelatedServiceLink href="/ac-repair">Explore AC repair</RelatedServiceLink></article>
+          <article className="rounded-xl border border-slate-200 p-6 sm:p-8"><h2 className="text-2xl font-black text-[#082544]">Plan your installation budget</h2><p className="mt-3 leading-7 text-slate-600">Installation cost depends on equipment, capacity, efficiency, access and any needed electrical, drainage or ductwork changes. Ask our office about available financing and equipment warranty options.</p><ServiceActions service="ac-installation" label="Request an Estimate" className="mt-5" /></article>
+        </section>
+        <ServiceQuestions questions={[
+          { question: "What size AC system do I need?", answer: "We evaluate your property, cooling needs, existing equipment and airflow conditions before recommending capacity. It is not based on square footage alone." },
+          { question: "Do you install systems in condos?", answer: "Yes, subject to equipment access, association requirements and property conditions. We review those details before scheduling an installation." },
+          { question: "What does my installation estimate include?", answer: "The written estimate specifies the recommended equipment, work scope, required connections, testing and any quoted extras. Review it before approving the work." },
+          { question: "Are financing and equipment warranties available?", answer: "Ask our office about available options. Financing eligibility and manufacturer warranty terms depend on the selected equipment and program." }
+        ]} />
+        <RelatedServices><RelatedServiceLink href="/ac-repair">AC repair</RelatedServiceLink><RelatedServiceLink href="/ac-maintenance">AC maintenance</RelatedServiceLink><RelatedServiceLink href="/air-duct-cleaning">Ductwork services</RelatedServiceLink></RelatedServices>
         <section className="bg-[#edf7fc]">
           <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-5 py-12 sm:px-8 lg:flex-row lg:items-center">
             <div>
@@ -177,14 +186,11 @@ export default function AcInstallationPage() {
               <h2 className="mt-2 text-3xl font-black text-[#082544]">Request an AC installation estimate.</h2>
               <p className="mt-2 text-slate-600">Professional installation for South Florida homes, condos, and businesses.</p>
             </div>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <ActionButton>Request Estimate</ActionButton>
-              <ActionButton phone className="bg-[#082544] hover:bg-[#061c32]">Call {content.phone}</ActionButton>
-            </div>
+            <ServiceActions service="ac-installation" label="Request Estimate" />
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <ServiceFooter service="ac-installation" />
     </>
   );
 }

@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useSiteContent } from "@/components/content-provider";
-import { ActionButton, SiteFooter, SiteHeader } from "@/components/site-shell";
+import { SiteHeader } from "@/components/site-shell";
+import { ServiceActions, ServiceFooter, ServiceQuestions, RelatedServices, RelatedServiceLink } from "@/components/service-conversion";
 
 const warningSigns = [
   "Warm air coming from vents",
@@ -57,10 +58,7 @@ export default function AcMaintenancePage() {
                 <p className="mt-5 text-base leading-7 text-slate-700">
                   When your air conditioning system struggles to keep your home or business comfortable, Top Notch provides dependable AC repair and maintenance services designed to restore performance, improve efficiency, and reduce the risk of costly breakdowns.
                 </p>
-                <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                  <ActionButton>Schedule Your Tune-Up</ActionButton>
-                  <ActionButton phone className="bg-[#082544] hover:bg-[#061c32]">Call {content.phone}</ActionButton>
-                </div>
+                <ServiceActions service="ac-maintenance" label="Schedule Your Tune-Up" className="mt-7" />
                 <div className="mt-6 flex flex-wrap gap-3 text-xs font-bold text-slate-600">
                   <span>Licensed & Insured</span>
                   <span>•</span>
@@ -121,6 +119,13 @@ export default function AcMaintenancePage() {
           </div>
         </section>
 
+        <section className="mx-auto grid max-w-7xl gap-8 px-5 py-12 sm:px-8 sm:py-16 md:grid-cols-[1fr_.9fr] md:items-center"><div><h2 className="text-3xl font-black text-[#082544]">Ask about preventive maintenance plans</h2><p className="mt-4 leading-7 text-slate-600">A maintenance agreement can help you plan regular system checks. Call to discuss visit frequency, included services and the current plan options for your equipment.</p></div><ServiceActions service="ac-maintenance" label="Book Maintenance" /></section>
+        <ServiceQuestions questions={[
+          { question: "What does an AC tune-up include?", answer: "A tune-up reviews cooling performance, accessible electrical components, coils, drainage, airflow and thermostat operation. Additional repairs and specialty cleaning are quoted separately when needed." },
+          { question: "How often should my AC be maintained?", answer: "It depends on system usage, age and conditions at the property. Our office can help you choose an appropriate maintenance schedule." },
+          { question: "Can I schedule maintenance online?", answer: "Yes. Choose a maintenance appointment online or call our office to discuss our available service plans." }
+        ]} />
+        <RelatedServices><RelatedServiceLink href="/ac-repair">AC repair</RelatedServiceLink><RelatedServiceLink href="/ac-installation">AC replacement</RelatedServiceLink><RelatedServiceLink href="/air-duct-cleaning">Air duct cleaning</RelatedServiceLink></RelatedServices>
         <section className="bg-[#eef7fb]">
           <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-5 py-12 sm:px-8 lg:flex-row lg:items-center">
             <div>
@@ -128,14 +133,11 @@ export default function AcMaintenancePage() {
               <h2 className="mt-2 text-3xl font-black text-[#082544]">Book your AC maintenance & tune-up.</h2>
               <p className="mt-2 text-slate-600">Professional HVAC service for South Florida homes and businesses.</p>
             </div>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <ActionButton>Schedule Tune-Up</ActionButton>
-              <ActionButton phone className="bg-[#082544] hover:bg-[#061c32]">Call {content.phone}</ActionButton>
-            </div>
+            <ServiceActions service="ac-maintenance" label="Schedule Tune-Up" />
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <ServiceFooter service="ac-maintenance" />
     </>
   );
 }

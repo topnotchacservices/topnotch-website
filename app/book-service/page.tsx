@@ -1,5 +1,7 @@
 import { redirect } from "next/navigation";
+import { bookingDestination } from "@/lib/booking-links";
 
-export default function BookServicePage() {
-	redirect("https://top-notch-hvac-manager-release-20261013.onrender.com/book-online");
+export default async function BookServicePage({ searchParams }: { searchParams: Promise<{ service?: string | string[] }> }) {
+  const { service } = await searchParams;
+  redirect(bookingDestination(service));
 }

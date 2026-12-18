@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { useSiteContent } from "@/components/content-provider";
-import { ActionButton, SiteFooter, SiteHeader } from "@/components/site-shell";
+import { SiteHeader } from "@/components/site-shell";
+import { ServiceActions, ServiceFooter, ServiceQuestions, RelatedServices, RelatedServiceLink } from "@/components/service-conversion";
 
 const reasons = [
   ["Dust & debris buildup", "Visible dust around supply vents or debris inside accessible ductwork may be a sign that the system should be inspected.", "/images/duct/reasons/dust-debris.jpg"],
@@ -61,7 +62,7 @@ function HeroImage() {
           <div className="max-w-sm">
             <p className="text-sm font-black tracking-[.18em] text-sky-200">TOP NOTCH AC SERVICES</p>
             <p className="mt-3 text-3xl font-black">Professional Air Duct Cleaning</p>
-            <p className="mt-3 text-sm leading-6 text-sky-100">Add air-duct-cleaning-hero.jpg to this section.</p>
+
           </div>
         </div>
       )}
@@ -83,15 +84,12 @@ export default function AirDuctCleaningPage() {
               <div className="max-w-xl">
                 <p className="text-xs font-black tracking-[.17em] text-sky-700">AIR DUCT CLEANING • SOUTH FLORIDA</p>
                 <h1 className="mt-4 text-4xl font-black leading-tight text-[#082544] sm:text-5xl">
-                  Cleaner ductwork. Professional service. Better peace of mind.
+                  Professional air duct cleaning in South Florida.
                 </h1>
                 <p className="mt-5 text-base leading-7 text-slate-700">
                   Top Notch AC Services provides professional air duct cleaning for homes, condos, property managers, and businesses throughout South Florida using negative-pressure collection and professional duct-cleaning equipment.
                 </p>
-                <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                  <ActionButton>Book Air Duct Cleaning</ActionButton>
-                  <ActionButton phone className="bg-[#082544] hover:bg-[#061c32]">Call {content.phone}</ActionButton>
-                </div>
+                <ServiceActions service="air-duct-cleaning" label="Book Air Duct Cleaning" className="mt-7" />
                 <div className="mt-6 flex flex-wrap gap-3 text-xs font-bold text-slate-600">
                   <span>Licensed & Insured</span>
                   <span>•</span>
@@ -125,7 +123,7 @@ export default function AirDuctCleaningPage() {
             {reasons.map(([title, text, image]) => (
               <article key={title} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                 <div className="relative h-44 bg-slate-50"><Image src={image} alt={title} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" /></div>
-                <div className="p-6"><span className="grid size-10 place-items-center rounded-full bg-sky-50 text-lg font-black text-sky-700">+</span><h3 className="mt-4 text-lg font-black text-[#082544]">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{text}</p></div>
+                <div className="p-6"><h3 className="text-lg font-black text-[#082544]">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{text}</p></div>
               </article>
             ))}
           </div>
@@ -158,9 +156,7 @@ export default function AirDuctCleaningPage() {
             <p className="mt-4 leading-7 text-slate-600">
               Every property is different. We inspect accessible conditions first and explain what service is appropriate before starting the work.
             </p>
-            <div className="mt-7">
-              <ActionButton>Request Duct Cleaning</ActionButton>
-            </div>
+            <ServiceActions service="air-duct-cleaning" label="Request Duct Cleaning" className="mt-7" />
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             {services.map((service) => (
@@ -204,6 +200,15 @@ export default function AirDuctCleaningPage() {
           </div>
         </section>
 
+        <section className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16"><h2 className="text-3xl font-black text-[#082544]">Additional duct and HVAC solutions</h2><p className="mt-3 max-w-3xl leading-7 text-slate-600">When an inspection finds a specific condition, we can discuss additional work separately. Cleaning alone may not solve every airflow or moisture problem.</p><div className="mt-6 grid gap-4 md:grid-cols-3">{[["Coil & blower wheel cleaning", "Evaluate accessible system components for buildup that can affect airflow."], ["Duct coat & seal", "Assess suitable lined ductwork and explain protective coating or sealing where appropriate."], ["Duct repair & replacement", "Discuss options for damaged ductwork, air leakage or restricted airflow."]].map(([title, description]) => <article key={title} className="rounded-xl border border-slate-200 p-6"><h3 className="text-lg font-bold text-[#082544]">{title}</h3><p className="mt-2 text-sm leading-7 text-slate-600">{description}</p></article>)}</div></section>
+        <ServiceQuestions questions={[
+          { question: "How much does air duct cleaning cost?", answer: "Costs depend on system size, accessible supply and return ducts, condition and any requested additional work. We explain your scope and estimate before you approve service." },
+          { question: "What is negative-pressure duct cleaning?", answer: "A professional vacuum collection system creates negative pressure while appropriate agitation tools loosen debris in accessible ductwork." },
+          { question: "Do you clean vents and return grilles?", answer: "Yes. We inspect, remove, clean and reinstall accessible supply and return grilles as part of the agreed cleaning scope." },
+          { question: "Will cleaning fix musty odors or weak airflow?", answer: "Not always. Odors and airflow problems can have several causes, including moisture, drainage, equipment and duct conditions. We inspect before recommending treatment." },
+          { question: "Do you offer duct coating or sealing?", answer: "Yes, when appropriate for the condition and material of your ductwork. We explain those separately after inspection." }
+        ]} />
+        <RelatedServices><RelatedServiceLink href="/ac-repair">AC repair</RelatedServiceLink><RelatedServiceLink href="/ac-maintenance">AC maintenance</RelatedServiceLink><RelatedServiceLink href="/ac-services">Ductwork and indoor comfort</RelatedServiceLink></RelatedServices>
         <section className="bg-[#edf8fc]">
           <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-5 py-12 sm:px-8 lg:flex-row lg:items-center">
             <div>
@@ -211,14 +216,11 @@ export default function AirDuctCleaningPage() {
               <h2 className="mt-2 text-3xl font-black text-[#082544]">Schedule professional air duct cleaning.</h2>
               <p className="mt-2 text-slate-600">Service for homes, condos, property managers, and businesses across South Florida.</p>
             </div>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <ActionButton>Book Duct Cleaning</ActionButton>
-              <ActionButton phone className="bg-[#082544] hover:bg-[#061c32]">Call {content.phone}</ActionButton>
-            </div>
+            <ServiceActions service="air-duct-cleaning" label="Book Duct Cleaning" />
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <ServiceFooter service="air-duct-cleaning" />
     </>
   );
 }

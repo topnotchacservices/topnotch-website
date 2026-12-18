@@ -6,6 +6,7 @@ import { useState } from "react";
 import { SiteFooter, SiteHeader } from "@/components/site-shell";
 import { useSiteContent } from "@/components/content-provider";
 import type { EditableContent } from "@/data/content-types";
+import { bookingHref } from "@/lib/booking-links";
 
 const serviceDetails: Record<string, string> = {
   "AC Repair": "Not cooling, leaking water or making unusual noises? Get the cause diagnosed.",
@@ -94,7 +95,7 @@ export default function Home() {
 
         {content.sections.acServices && <section className="bg-slate-50 py-12 sm:py-16">
           <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-[.75fr_1.25fr] lg:items-center">
-            <div><SectionHeading title="Having an AC problem?" text="Don't ignore performance problems. We diagnose your system and explain the repair options." /><div className="mt-6 flex flex-wrap gap-3"><Link href="/book-service" className={primary}>Schedule AC Service</Link><a href={phoneHref} className={secondary}>Call the office</a></div></div>
+            <div><SectionHeading title="Having an AC problem?" text="Don't ignore performance problems. We diagnose your system and explain the repair options." /><div className="mt-6 flex flex-wrap gap-3"><Link href={bookingHref("ac-repair")} className={primary}>Schedule AC Service</Link><a href={phoneHref} className={secondary}>Call the office</a></div></div>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{problems.map((problem) => <Link key={problem} href="/ac-repair" className="flex min-h-19 items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white p-4 text-sm font-bold text-[#102c4c] transition hover:border-sky-600 hover:bg-sky-50 focus-visible:outline-2 focus-visible:outline-sky-500">{problem}<span aria-hidden="true">→</span></Link>)}</div>
           </div>
         </section>}
@@ -108,7 +109,7 @@ export default function Home() {
 
         {content.sections.airDuct && <section className="mx-auto grid max-w-7xl gap-8 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-2 lg:items-center">
           <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-slate-100"><Image src="/images/duct/air-duct-cleaning-hero.jpg" alt="Air duct cleaning equipment, registers and ductwork" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-contain" /></div>
-          <div><SectionHeading title="Air duct cleaning, restoration & airflow solutions" text="From inspecting supply and return ducts to using negative-pressure and Rotobrush equipment, we evaluate the system before recommending the appropriate work." /><ul className="mt-5 grid gap-3 text-sm font-semibold text-[#102c4c] sm:grid-cols-2">{["Air duct cleaning", "Coil and blower cleaning", "Duct coating and sealing", "Ductwork repair and replacement", "Indoor air quality", "Air handler service"].map((item) => <li key={item} className="flex items-center gap-2"><span aria-hidden="true" className="text-[#b92335]">✓</span>{item}</li>)}</ul><div className="mt-7 flex flex-wrap gap-3"><Link href="/air-duct-cleaning" className={primary}>Explore Air Duct Cleaning</Link><Link href="/book-service" className={secondary}>Book Online</Link></div></div>
+          <div><SectionHeading title="Air duct cleaning, restoration & airflow solutions" text="From inspecting supply and return ducts to using negative-pressure and Rotobrush equipment, we evaluate the system before recommending the appropriate work." /><ul className="mt-5 grid gap-3 text-sm font-semibold text-[#102c4c] sm:grid-cols-2">{["Air duct cleaning", "Coil and blower cleaning", "Duct coating and sealing", "Ductwork repair and replacement", "Indoor air quality", "Air handler service"].map((item) => <li key={item} className="flex items-center gap-2"><span aria-hidden="true" className="text-[#b92335]">✓</span>{item}</li>)}</ul><div className="mt-7 flex flex-wrap gap-3"><Link href="/air-duct-cleaning" className={primary}>Explore Air Duct Cleaning</Link><Link href={bookingHref("air-duct-cleaning")} className={secondary}>Book Online</Link></div></div>
         </section>}
 
         <section className="bg-[#102c4c] text-white"><div className="mx-auto grid max-w-7xl gap-5 px-5 py-12 sm:px-8 sm:py-16 md:grid-cols-2"><div className="rounded-xl border border-white/25 p-6 sm:p-8"><h2 className="text-2xl font-black">Ready for a new AC system?</h2><p className="mt-3 leading-7 text-slate-200">Explore replacement options, request an estimate and ask our office about available financing options.</p><Link href="/ac-installation" className="mt-5 inline-flex font-bold text-white underline underline-offset-4 hover:text-sky-200">Explore AC installation →</Link></div><div className="rounded-xl border border-white/25 p-6 sm:p-8"><h2 className="text-2xl font-black">Stay ahead of breakdowns.</h2><p className="mt-3 leading-7 text-slate-200">Schedule a tune-up or ask our office about ongoing preventive maintenance for your system.</p><Link href="/ac-maintenance" className="mt-5 inline-flex font-bold text-white underline underline-offset-4 hover:text-sky-200">Explore AC maintenance →</Link></div></div></section>
