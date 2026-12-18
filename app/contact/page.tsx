@@ -5,6 +5,7 @@ import Script from "next/script";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { useSiteContent } from "@/components/content-provider";
 import { trackContactFormSuccess } from "@/components/google-ads-tracking";
+import { businessReference, canonicalOrigin, serializeJsonLd } from "@/lib/business-identity";
 import { ActionButton, SiteFooter, SiteHeader } from "@/components/site-shell";
 import { SMS_CONSENT_DISCLOSURE } from "@/lib/sms-consent";
 
@@ -173,25 +174,7 @@ export default function ContactPage() {
       setSubmitting(false);
     }
   }
-  const schema = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "ContactPage",
-        name: `Contact ${content.companyName}`,
-        url: "https://www.topnotchdryerventcleaning.com/contact",
-      },
-      {
-        "@type": "LocalBusiness",
-        name: content.companyName,
-        telephone: content.phone,
-        email: content.email,
-        url: "https://www.topnotchdryerventcleaning.com",
-        identifier: `State Florida License ${content.license}`,
-        areaServed: ["Pompano Beach", "Fort Lauderdale", "South Florida"],
-      },
-    ],
-  };
+  const schema = { "@context": "https://schema.org", "@type": "ContactPage", name: `Contact ${content.companyName}`, url: canonicalOrigin + "/contact", mainEntity: businessReference };
 
   return (
     <>
@@ -204,7 +187,7 @@ export default function ContactPage() {
       <main className="overflow-hidden bg-white text-slate-900">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }}
         />
         <section className="bg-[#edf8fc]">
           <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-22">

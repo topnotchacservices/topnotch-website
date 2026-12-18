@@ -1,4 +1,6 @@
 import type { NextConfig } from "next";
+import { legacyRedirects } from "./lib/legacy-redirects";
+import { canonicalOrigin } from "./lib/business-identity";
 
 // Only the cryptographically random 43-character document token is accepted.
 // This is a reverse proxy, not a redirect: the customer's browser stays on
@@ -9,20 +11,7 @@ const nextConfig: NextConfig = {
   // Preserve the requested path and query string when the legacy domains
   // are connected to this project. DNS/email configuration is managed separately.
   async redirects() {
-    return [
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "topnotch-acservices\\.com" }],
-        destination: "https://www.topnotchdryerventcleaning.com/:path*",
-        permanent: true,
-      },
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "www\\.topnotch-acservices\\.com" }],
-        destination: "https://www.topnotchdryerventcleaning.com/:path*",
-        permanent: true,
-      },
-    ];
+    return legacyRedirects(canonicalOrigin);
   },
   async rewrites() {
     return [{

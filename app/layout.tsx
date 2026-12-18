@@ -3,9 +3,10 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { ContentProvider } from "@/components/content-provider";
 import { GoogleAdsTracking } from "@/components/google-ads-tracking";
 import { getSiteContent } from "@/lib/content-store";
+import { buildBusinessIdentity, canonicalOrigin, serializeJsonLd } from "@/lib/business-identity";
 import "./globals.css";
 
-const productionUrl = "https://www.topnotchdryerventcleaning.com";
+const productionUrl = canonicalOrigin;
 
 export const dynamic = "force-dynamic";
 
@@ -31,7 +32,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col"><ContentProvider content={content}>{children}</ContentProvider><GoogleAdsTracking /></body>
+      <body className="min-h-full flex flex-col"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildBusinessIdentity(content)) }} /><ContentProvider content={content}>{children}</ContentProvider><GoogleAdsTracking /></body>
     </html>
   );
 }

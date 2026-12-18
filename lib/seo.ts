@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
-export const productionUrl = "https://www.topnotchdryerventcleaning.com";
+import { canonicalOrigin } from "./business-identity";
+
+export const productionUrl = canonicalOrigin;
 
 export function pageMetadata(title: string, description: string, path: string): Metadata {
   const canonical = `${productionUrl}${path}`;
