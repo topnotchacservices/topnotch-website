@@ -6,7 +6,7 @@ import { useState } from "react";
 import { SiteFooter, SiteHeader } from "@/components/site-shell";
 import { useSiteContent } from "@/components/content-provider";
 import type { EditableContent } from "@/data/content-types";
-import { bookingHref } from "@/lib/booking-links";
+import { bookingHref, bookingHrefForPath } from "@/lib/booking-links";
 
 const serviceDetails: Record<string, string> = {
   "AC Repair": "Not cooling, leaking water or making unusual noises? Get the cause diagnosed.",
@@ -37,11 +37,16 @@ function SectionHeading({ title, text }: { title: string; text?: string }) {
 function ServiceCard({ service, featured = false }: { service: EditableContent["services"][number]; featured?: boolean }) {
   const href = service.title === "AC Installation" && service.href === "/ac-services" ? "/ac-installation" : service.href;
   const description = service.description === "Professional service from a local South Florida team." ? serviceDetails[service.title] ?? service.description : service.description;
+  const bookLabel = service.title === "AC Installation" ? "Request an Estimate" : service.title === "AC Repair" ? "Book AC Repair" : service.title === "Air Duct Cleaning" ? "Book Duct Cleaning" : "Book Service";
   return (
-    <Link href={href} className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:border-[#12355b] hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-500">
-      {featured && <div className="relative aspect-[16/10] overflow-hidden bg-slate-100"><Image src={service.image} alt={service.title} fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover transition duration-300 group-hover:scale-[1.03]" /></div>}
-      <div className="flex flex-1 flex-col p-5 sm:p-6"><h3 className="text-xl font-extrabold text-[#102c4c]">{service.title}</h3><p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{description}</p><span className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-[#12355b] group-hover:text-[#b92335]">Explore service <span aria-hidden="true">→</span></span></div>
-    </Link>
+    <article className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:border-[#12355b] hover:shadow-lg">
+      {featured && <Link href={href} aria-label={`Learn more about ${service.title}`} className="relative block aspect-[16/10] overflow-hidden bg-slate-100"><Image src={service.image} alt={service.title} fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover transition duration-300 group-hover:scale-[1.03]" /></Link>}
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <h3 className="text-xl font-extrabold text-[#102c4c]"><Link href={href} className="hover:underline">{service.title}</Link></h3>
+        <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{description}</p>
+        <div className="mt-5 flex flex-wrap items-center gap-3"><Link href={bookingHrefForPath(href)} prefetch={false} className={primary + " px-4"}>{bookLabel}</Link><Link href={href} aria-label={`Learn more about ${service.title}`} className="inline-flex min-h-11 items-center text-sm font-bold text-[#12355b] underline underline-offset-4 hover:text-[#b92335]">Learn more</Link></div>
+      </div>
+    </article>
   );
 }
 
@@ -69,8 +74,8 @@ export default function Home() {
               <p className="text-sm font-bold tracking-wide text-sky-200">Top Notch AC Services · South Florida</p>
               <h1 className="mt-4 max-w-xl text-4xl font-black leading-[1.06] tracking-tight sm:text-5xl lg:text-[3.6rem]">{content.hero.headline}</h1>
               <p className="mt-5 max-w-lg text-base leading-7 text-slate-200 sm:text-lg">{content.hero.description}</p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row"><Link href="/book-service" className={primary}>Book Appointment Online <span aria-hidden="true" className="ml-2">→</span></Link><a href={phoneHref} className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/60 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Call {content.phone}</a></div>
-              <p className="mt-6 text-sm font-semibold text-sky-100">24/7 emergency service · Same-day appointments when available</p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row"><Link href="/book-service" prefetch={false} className={primary}>Book Appointment Online <span aria-hidden="true" className="ml-2">→</span></Link><a href={phoneHref} className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/60 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Call {content.phone}</a></div>
+              <p className="mt-6 text-sm font-semibold text-sky-100">24/7 emergency service · Same-day appointments when available</p><p className="mt-2 text-sm leading-6 text-slate-200">Not sure what service you need? Describe the issue when you book or call our office.</p>
             </div>
             <div className="relative flex items-center justify-center bg-[#081d34] px-5 pb-6 sm:px-8 lg:px-0 lg:pb-0">
               <Image src="/images/home/top-notch-homepage-vans.webp" alt="Top Notch AC Services branded Mercedes Sprinter service vans" width={1200} height={912} sizes="(min-width:1024px) 53vw, 100vw" preload className="h-auto w-full rounded-lg object-contain lg:rounded-none" />
@@ -95,7 +100,7 @@ export default function Home() {
 
         {content.sections.acServices && <section className="bg-slate-50 py-12 sm:py-16">
           <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-[.75fr_1.25fr] lg:items-center">
-            <div><SectionHeading title="Having an AC problem?" text="Don't ignore performance problems. We diagnose your system and explain the repair options." /><div className="mt-6 flex flex-wrap gap-3"><Link href={bookingHref("ac-repair")} className={primary}>Schedule AC Service</Link><a href={phoneHref} className={secondary}>Call the office</a></div></div>
+            <div><SectionHeading title="Having an AC problem?" text="Don't ignore performance problems. We diagnose your system and explain the repair options." /><div className="mt-6 flex flex-wrap gap-3"><Link href={bookingHref("ac-repair")} prefetch={false} className={primary}>Schedule AC Service</Link><a href={phoneHref} className={secondary}>Call the office</a></div></div>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{problems.map((problem) => <Link key={problem} href="/ac-repair" className="flex min-h-19 items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white p-4 text-sm font-bold text-[#102c4c] transition hover:border-sky-600 hover:bg-sky-50 focus-visible:outline-2 focus-visible:outline-sky-500">{problem}<span aria-hidden="true">→</span></Link>)}</div>
           </div>
         </section>}
@@ -112,7 +117,7 @@ export default function Home() {
           <div><SectionHeading title="Air duct cleaning, restoration & airflow solutions" text="From inspecting supply and return ducts to using negative-pressure and Rotobrush equipment, we evaluate the system before recommending the appropriate work." /><ul className="mt-5 grid gap-3 text-sm font-semibold text-[#102c4c] sm:grid-cols-2">{["Air duct cleaning", "Coil and blower cleaning", "Duct coating and sealing", "Ductwork repair and replacement", "Indoor air quality", "Air handler service"].map((item) => <li key={item} className="flex items-center gap-2"><span aria-hidden="true" className="text-[#b92335]">✓</span>{item}</li>)}</ul><div className="mt-7 flex flex-wrap gap-3"><Link href="/air-duct-cleaning" className={primary}>Explore Air Duct Cleaning</Link><Link href={bookingHref("air-duct-cleaning")} className={secondary}>Book Online</Link></div></div>
         </section>}
 
-        <section className="bg-[#102c4c] text-white"><div className="mx-auto grid max-w-7xl gap-5 px-5 py-12 sm:px-8 sm:py-16 md:grid-cols-2"><div className="rounded-xl border border-white/25 p-6 sm:p-8"><h2 className="text-2xl font-black">Ready for a new AC system?</h2><p className="mt-3 leading-7 text-slate-200">Explore replacement options, request an estimate and ask our office about available financing options.</p><Link href="/ac-installation" className="mt-5 inline-flex font-bold text-white underline underline-offset-4 hover:text-sky-200">Explore AC installation →</Link></div><div className="rounded-xl border border-white/25 p-6 sm:p-8"><h2 className="text-2xl font-black">Stay ahead of breakdowns.</h2><p className="mt-3 leading-7 text-slate-200">Schedule a tune-up or ask our office about ongoing preventive maintenance for your system.</p><Link href="/ac-maintenance" className="mt-5 inline-flex font-bold text-white underline underline-offset-4 hover:text-sky-200">Explore AC maintenance →</Link></div></div></section>
+        <section className="bg-[#102c4c] text-white"><div className="mx-auto grid max-w-7xl gap-5 px-5 py-12 sm:px-8 sm:py-16 md:grid-cols-2"><div className="rounded-xl border border-white/25 p-6 sm:p-8"><h2 className="text-2xl font-black">Ready for a new AC system?</h2><p className="mt-3 leading-7 text-slate-200">Explore replacement options, request an estimate and ask our office about available financing options.</p><div className="mt-5 flex flex-wrap items-center gap-4"><Link href={bookingHref("ac-installation")} prefetch={false} className={primary}>Request an AC Estimate</Link><Link href="/ac-installation" className="font-bold text-white underline underline-offset-4 hover:text-sky-200">Learn more</Link></div></div><div className="rounded-xl border border-white/25 p-6 sm:p-8"><h2 className="text-2xl font-black">Stay ahead of breakdowns.</h2><p className="mt-3 leading-7 text-slate-200">Schedule a tune-up or ask our office about ongoing preventive maintenance for your system.</p><div className="mt-5 flex flex-wrap items-center gap-4"><Link href={bookingHref("ac-maintenance")} prefetch={false} className={primary}>Book a Tune-Up</Link><Link href="/ac-maintenance" className="font-bold text-white underline underline-offset-4 hover:text-sky-200">Learn more</Link></div></div></div></section>
 
         {content.sections.family && <section className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16"><div className="grid gap-6 border-l-4 border-[#b92335] pl-6 sm:pl-8 md:grid-cols-[.8fr_1.2fr] md:items-center"><SectionHeading title="A local, family-owned team" text="Proudly serving South Florida homes and condos." /><div><blockquote className="text-lg font-semibold leading-8 text-[#102c4c]">&ldquo;{content.familyMessage}&rdquo;</blockquote><Link href="/about" className="mt-4 inline-block text-sm font-bold text-[#12355b] underline underline-offset-4">Meet Top Notch</Link></div></div></section>}
 
@@ -120,10 +125,9 @@ export default function Home() {
 
         {content.sections.dryerVent && <section className="mx-auto max-w-7xl px-5 py-10 sm:px-8"><div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-8 sm:flex-row sm:items-center"><div><h2 className="text-xl font-black text-[#102c4c]">Also need dryer vent cleaning?</h2><p className="mt-2 text-sm leading-6 text-slate-600">We provide professional dryer vent cleaning and airflow checks for homes and condos.</p></div><Link href="/dryer-vent-cleaning" className={secondary}>Dryer Vent Services</Link></div></section>}
 
-        <section className="mx-auto max-w-7xl px-5 py-12 text-center sm:px-8 sm:py-16"><h2 className="text-3xl font-black tracking-tight text-[#102c4c] sm:text-4xl">Let’s get your home comfortable again.</h2><p className="mt-3 text-slate-600">Choose an available appointment online or speak with our local office.</p><div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row"><Link href="/book-service" className={primary}>Book Appointment Online</Link><a href={phoneHref} className={secondary}>Call {content.phone}</a></div></section>
+        <section className="mx-auto max-w-7xl px-5 py-12 text-center sm:px-8 sm:py-16"><h2 className="text-3xl font-black tracking-tight text-[#102c4c] sm:text-4xl">Let’s get your home comfortable again.</h2><p className="mt-3 text-slate-600">Choose an available appointment online or speak with our local office.</p><div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row"><Link href="/book-service" prefetch={false} className={primary}>Book Appointment Online</Link><a href={phoneHref} className={secondary}>Call {content.phone}</a></div></section>
       </main>
-      <div className="pb-19 md:pb-0"><SiteFooter /></div>
-      <nav aria-label="Quick contact" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-slate-200 bg-white p-3 pb-[max(.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgba(0,0,0,.08)] md:hidden"><a href={phoneHref} className={secondary}>Call Office</a><Link href="/book-service" className={primary}>Book Online</Link></nav>
+      <SiteFooter />
     </>
   );
 }

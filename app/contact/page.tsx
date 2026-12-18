@@ -221,7 +221,8 @@ export default function ContactPage() {
                 and businesses across Pompano Beach and South Florida.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <ActionButton href="#request-service">Book Service</ActionButton>
+                <ActionButton>Book an Appointment</ActionButton>
+                <ActionButton href="#request-service" light className="border border-[#12355b]">Send a Message</ActionButton>
                 <ActionButton phone className="bg-[#082544] hover:bg-[#061c32]">
                   Call Now {content.phone}
                 </ActionButton>

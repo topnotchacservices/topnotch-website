@@ -27,3 +27,14 @@ export function bookingDestination(service: unknown, verifiedCity?: string): str
   if (verifiedCity) url.searchParams.set("city", verifiedCity);
   return url.toString();
 }
+
+// Keep shared booking buttons relevant to the page a customer is viewing.
+export function bookingHrefForPath(pathname: string): string {
+  const path = pathname.replace(/\/$/, "") || "/";
+  const slug = path.slice(1);
+  if (Object.hasOwn(serviceKeys, slug)) return bookingHref(slug as BookableService);
+  if (path === "/ac-replacement") return bookingHref("ac-installation");
+  if (path === "/emergency-ac-repair" || path === "/ac-diagnostics") return bookingHref("ac-repair");
+  const city = /^\/service-areas\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(path)?.[1];
+  return bookingHref(undefined, city);
+}

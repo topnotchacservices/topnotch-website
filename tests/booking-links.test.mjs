@@ -33,3 +33,12 @@ test("city booking links preserve the service and verified city", () => {
   assert.equal(url.searchParams.get("service"), choices["ac-repair"]);
   assert.equal(url.searchParams.get("city"), "Pompano Beach");
 });
+
+test("shared header and mobile booking links preserve page context", async () => {
+  const { bookingHrefForPath } = await import("../lib/booking-links.ts");
+  for (const slug of Object.keys(choices)) assert.equal(bookingHrefForPath("/" + slug), bookingHref(slug));
+  assert.equal(bookingHrefForPath("/ac-replacement"), bookingHref("ac-installation"));
+  assert.equal(bookingHrefForPath("/emergency-ac-repair"), bookingHref("ac-repair"));
+  assert.equal(bookingHrefForPath("/service-areas/boca-raton"), bookingHref(undefined, "boca-raton"));
+  for (const page of ["/", "/ac-services", "/contact", "/service-areas", "/service-areas/a?b", "/service-areas/a/b", "/constructor"]) assert.equal(bookingHrefForPath(page), "/book-service");
+});

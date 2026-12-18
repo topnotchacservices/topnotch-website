@@ -12,20 +12,13 @@ const callClass = "inline-flex min-h-12 items-center justify-center rounded-lg b
 export function ServiceActions({ service, citySlug, label, className = "" }: { service?: BookableService; citySlug?: string; label: string; className?: string }) {
   const content = useSiteContent();
   return <div className={`flex flex-col gap-3 sm:flex-row sm:flex-wrap ${className}`}>
-    <Link href={bookingHref(service, citySlug)} className={bookClass}>{label}</Link>
+    <Link href={bookingHref(service, citySlug)} prefetch={false} className={bookClass}>{label}</Link>
     <a href={`tel:${content.phone.replace(/\D/g, "")}`} className={callClass}>Call {content.phone}</a>
   </div>;
 }
 
 export function ServiceFooter({ service, citySlug }: { service?: BookableService; citySlug?: string }) {
-  const content = useSiteContent();
-  return <>
-    <div className="pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pb-0"><SiteFooter /></div>
-    <nav aria-label="Quick service contact" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-slate-200 bg-white p-3 pb-[max(.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgba(0,0,0,.08)] md:hidden">
-      <a className={callClass} href={`tel:${content.phone.replace(/\D/g,"")}`}>Call Office</a>
-      <Link className={bookClass} href={bookingHref(service, citySlug)}>Book Online</Link>
-    </nav>
-  </>;
+  return <SiteFooter quickBookingHref={bookingHref(service, citySlug)} />;
 }
 
 export function ServiceQuestions({ questions }: { questions: { question: string; answer: string }[] }) {
