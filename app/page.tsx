@@ -1,33 +1,128 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
-import { ActionButton, SiteFooter, SiteHeader } from "@/components/site-shell";
+import { SiteFooter, SiteHeader } from "@/components/site-shell";
 import { useSiteContent } from "@/components/content-provider";
-import { CardLink, Eyebrow, SectionTitle, VisualImage } from "@/components/home-sections";
+import type { EditableContent } from "@/data/content-types";
 
-const strengths = ["Family-Owned & Operated", "Licensed & Insured", "Honest Recommendations", "Professional Technicians", "Same-Day Service Available", "Residential & Commercial", "Quality Workmanship", "Local South Florida Company"];
-const acServices = ["Emergency AC Repair", "AC Diagnostics", "AC Replacement", "Tune-Ups", "Coil Cleaning", "Air Handler Service", "Refrigerant Leak Detection", "Mini-Splits"];
-const ductServices = ["Residential", "Commercial", "Negative Pressure Cleaning", "Rotobrush Cleaning", "Sanitizing", "Duct Coating", "Duct Sealing", "Duct Replacement", "Indoor Air Quality"];
-const dryerServices = ["Dryer Vent Cleaning", "Clogged Dryer Vent", "Airflow Testing", "Condo Cleaning", "Commercial Cleaning", "Dryer Vent Repair"];
+const serviceDetails: Record<string, string> = {
+  "AC Repair": "Not cooling, leaking water or making unusual noises? Get the cause diagnosed.",
+  "AC Installation": "Explore new central AC, air handler and heat pump options for your home.",
+  "Air Duct Cleaning": "Professional duct cleaning, inspection and airflow solutions.",
+  "AC Maintenance": "Preventive tune-ups to check cooling, electrical components and drainage.",
+  "Duct Repair & Installation": "Repair, replace or improve ductwork and return airflow.",
+  "Dryer Vent Cleaning": "Remove lint and restrictions from accessible dryer vent systems.",
+};
+const priorities = ["AC Repair", "AC Installation", "Air Duct Cleaning", "AC Maintenance", "Duct Repair & Installation", "Dryer Vent Cleaning"];
+const problems = ["AC not cooling", "Water leaking", "AC won't turn on", "Weak airflow", "Frozen coil", "Unusual noises"];
+const steps = [
+  ["Schedule your visit", "Book online or call our office. Tell us what your home needs."],
+  ["We inspect the system", "A technician evaluates the problem and explains your options."],
+  ["Review your estimate", "Understand the recommended work before deciding how to proceed."],
+  ["Service and testing", "We complete the approved work and check system operation."],
+];
+const priorityCities = ["Pompano Beach", "Fort Lauderdale", "Boca Raton", "Coral Springs", "Sunrise", "Coconut Creek", "Deerfield Beach", "Margate", "Oakland Park", "Plantation", "Tamarac", "Hollywood"];
+const reviewsUrl = "https://www.google.com/maps/search/?api=1&query=Top+Notch+Dryer+Vent+Cleaning+Inc+Pompano+Beach+Florida";
+
+const primary = "inline-flex min-h-12 items-center justify-center rounded-lg bg-[#b92335] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#9d1b2a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-500";
+const secondary = "inline-flex min-h-12 items-center justify-center rounded-lg border border-[#12355b] px-6 py-3 text-sm font-bold text-[#102c4c] transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-500";
+
+function SectionHeading({ title, text }: { title: string; text?: string }) {
+  return <div className="max-w-3xl"><h2 className="text-3xl font-black tracking-tight text-[#102c4c] sm:text-4xl">{title}</h2>{text && <p className="mt-3 max-w-2xl text-base leading-7 text-slate-600">{text}</p>}</div>;
+}
+
+function ServiceCard({ service, featured = false }: { service: EditableContent["services"][number]; featured?: boolean }) {
+  const href = service.title === "AC Installation" && service.href === "/ac-services" ? "/ac-installation" : service.href;
+  const description = service.description === "Professional service from a local South Florida team." ? serviceDetails[service.title] ?? service.description : service.description;
+  return (
+    <Link href={href} className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:border-[#12355b] hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-500">
+      {featured && <div className="relative aspect-[16/10] overflow-hidden bg-slate-100"><Image src={service.image} alt={service.title} fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover transition duration-300 group-hover:scale-[1.03]" /></div>}
+      <div className="flex flex-1 flex-col p-5 sm:p-6"><h3 className="text-xl font-extrabold text-[#102c4c]">{service.title}</h3><p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{description}</p><span className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-[#12355b] group-hover:text-[#b92335]">Explore service <span aria-hidden="true">→</span></span></div>
+    </Link>
+  );
+}
 
 export default function Home() {
   const content = useSiteContent();
-  const [vanPhotoUnavailable, setVanPhotoUnavailable] = useState(false);
-  const priority = (title: string) => { const value = title.toLowerCase(); return value.includes("repair") && !value.includes("duct") ? 0 : value.includes("installation") && !value.includes("duct") ? 1 : value.includes("air duct") ? 2 : value.includes("duct") && !value.includes("dryer") ? 3 : value.includes("maintenance") ? 4 : value.includes("dryer") ? 6 : 5; };
-  const services = [...content.services].sort((a, b) => priority(a.title) - priority(b.title));
-  return <><SiteHeader /><main className="overflow-hidden bg-white text-slate-900">
-    <section className="relative bg-[#082544] py-16 text-white sm:py-24"><div className="absolute inset-0 opacity-15 [background-image:linear-gradient(90deg,transparent_49%,#7dd3fc_50%,transparent_51%)] [background-size:64px_64px]" /><div className="relative mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[1fr_.92fr] lg:items-center lg:px-8"><div><Eyebrow light>SOUTH FLORIDA RESIDENTIAL HVAC SPECIALISTS</Eyebrow><h1 className="mt-5 max-w-2xl text-4xl font-black leading-[1.05] sm:text-5xl lg:text-[3.45rem]">AC Not Cooling? Get Your Home Comfortable Again.</h1><p className="mt-6 max-w-2xl text-base leading-7 text-sky-50 sm:text-lg">Professional AC repair, installation, air duct cleaning and ductwork solutions for South Florida homeowners. Schedule online or call our local office for help with urgent cooling problems.</p><div className="mt-7 flex flex-col gap-3 sm:flex-row"><ActionButton phone>Call {content.phone}</ActionButton><ActionButton light>Book Appointment Online</ActionButton></div><p className="mt-7 inline-flex items-center rounded-full border border-sky-300/60 bg-sky-950/30 px-4 py-2 text-base font-extrabold text-white">Licensed & Insured <span className="mx-2 text-sky-300">|</span> {content.license}</p><p className="mt-4 text-sm font-semibold text-sky-100">24-hour emergency service available • Residential homes & condos</p></div><div className="relative flex min-h-72 items-center justify-center overflow-hidden rounded-xl border border-sky-300/30 bg-[#061c32] shadow-2xl sm:min-h-96 lg:min-h-115">{!vanPhotoUnavailable ? <Image src="/images/home/top-notch-homepage-vans.webp" alt="Top Notch AC Services red, white and navy Mercedes Sprinter service vans" width={1200} height={912} sizes="(min-width: 1024px) 46vw, 100vw" priority unoptimized onError={() => setVanPhotoUnavailable(true)} className="h-auto w-full object-contain" /> : <div className="px-8 py-12 text-center"><p className="text-xs font-extrabold tracking-[.18em] text-sky-300">TOP NOTCH AC SERVICES</p><p className="mt-4 text-3xl font-black text-white">Local HVAC professionals</p><p className="mt-3 text-sky-100">AC repair, installation and ductwork services</p><ActionButton className="mt-6" light>Book Appointment Online</ActionButton></div>}</div></div></section>
-    <section aria-label="Common AC problems" className="border-b border-slate-200 bg-white py-8"><div className="mx-auto max-w-7xl px-5 sm:px-8"><h2 className="text-lg font-black text-[#082544]">What is your AC doing?</h2><div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">{["Not cooling", "Leaking water", "Not turning on", "Weak airflow"].map((problem) => <a key={problem} href="/ac-repair" className="rounded-lg border border-slate-200 px-4 py-3 text-sm font-bold text-[#082544] hover:border-sky-500 hover:bg-sky-50">{problem} <span aria-hidden="true">→</span></a>)}</div></div></section>
-    <section className="bg-sky-50 py-15 sm:py-20"><div className="mx-auto max-w-7xl px-5 sm:px-8"><SectionTitle eyebrow="SERVICES WE OFFER" title="Complete AC and ductwork services for your home." text="From emergency repairs to new systems, duct replacement, indoor air quality and dryer vent cleaning, choose the service you need." /><div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{services.map((service) => <CardLink key={service.title} {...service} href={service.href === "/ac-services" && service.title === "AC Installation" ? "/ac-installation" : service.href} />)}</div></div></section>
-    <section className="mx-auto max-w-7xl px-5 py-16 sm:py-24 sm:px-8"><div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr]"><SectionTitle eyebrow="WHY CHOOSE TOP NOTCH" title="Professional service you can trust." text="Clear answers, careful work and a local team that treats every home and business with respect." /><div className="grid gap-3 sm:grid-cols-2">{strengths.map((strength) => <div key={strength} className="flex items-center gap-3 rounded-lg border border-slate-200 p-4 text-sm font-bold text-[#082544]"><span className="grid size-6 place-items-center rounded-full bg-sky-100 text-sky-700">+</span>{strength}</div>)}</div></div></section>
-    {content.sections.reviews && <section className="bg-[#eef7fb] py-12"><div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 sm:px-8 md:flex-row md:items-center md:justify-between"><SectionTitle eyebrow="CUSTOMER EXPERIENCE" title="Local service. Real customer feedback." text="Find Top Notch on Google to read customer feedback about our work." /><a href="https://www.google.com/maps/search/?api=1&query=Top+Notch+Dryer+Vent+Cleaning+Inc+Pompano+Beach+Florida" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-[#082544] px-5 text-sm font-bold text-white hover:bg-sky-700">Find us on Google Maps</a></div></section>}
-    {content.sections.acServices && <section className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:py-24 lg:grid-cols-[.9fr_1.1fr] lg:px-8"><VisualImage label="AC SYSTEM SERVICE" src="/images/home/ac-system-service.svg" className="min-h-80 rounded-xl" /><div><SectionTitle eyebrow="AC SERVICES" title="Keep your system ready for South Florida heat." text="From urgent repairs to planned replacements, we diagnose the right solution and explain the work clearly." /><div className="mt-7 grid grid-cols-2 gap-3">{acServices.map((item) => <div key={item} className="rounded-lg border border-slate-200 px-4 py-3 text-sm font-bold text-[#082544]">{item}</div>)}</div><div className="mt-7"><ActionButton href="/ac-services">Explore AC Services</ActionButton></div></div></section>}
-    {content.sections.airDuct && <section className="bg-[#082544] py-16 text-white sm:py-24"><div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-[1.1fr_.9fr] lg:px-8"><div><Eyebrow light>AIR DUCT CLEANING</Eyebrow><h2 className="mt-3 font-serif text-3xl font-bold leading-tight sm:text-4xl">Air duct cleaning, sealing and restoration.</h2><p className="mt-5 max-w-xl leading-7 text-sky-100">We inspect your duct system, explain cleaning, sealing and replacement options, and recommend the work suited to your home. Ask about coil cleaning and indoor air quality solutions.</p><div className="mt-7 grid grid-cols-2 gap-3">{ductServices.map((item) => <div key={item} className="border-b border-white/15 py-3 text-sm font-bold">{item}</div>)}</div><div className="mt-7"><ActionButton>Book Service</ActionButton></div></div><VisualImage label="ROTOBRUSH + NEGATIVE PRESSURE" src="/images/home/air-duct-service.svg" fit="contain" className="min-h-80 rounded-xl border border-white/15" /></div></section>}
-    {content.sections.dryerVent && <section className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:py-24 lg:grid-cols-[.9fr_1.1fr] lg:px-8"><VisualImage label="DRYER VENT SERVICE" src="/images/home/dryer-vent-service.svg" className="min-h-80 rounded-xl" /><div><SectionTitle eyebrow="DRYER VENT CLEANING" title="Dryer Showing D80? Clothes Taking Too Long to Dry?" text="A restricted vent can reduce drying performance and create a serious safety concern. We help restore safe, efficient airflow." /><div className="mt-7 grid grid-cols-2 gap-3">{dryerServices.map((item) => <div key={item} className="rounded-lg bg-sky-50 px-4 py-3 text-sm font-bold text-[#082544]">{item}</div>)}</div><div className="mt-7"><ActionButton>Book Dryer Vent Cleaning</ActionButton></div></div></section>}
-    {content.sections.family && <section className="bg-sky-50 py-16 sm:py-24"><div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-2 lg:px-8"><div className="rounded-xl bg-[#082544] p-8 text-white sm:p-11"><Eyebrow light>FAMILY-OWNED & OPERATED</Eyebrow><blockquote className="mt-6 font-serif text-2xl font-bold leading-snug sm:text-3xl">&quot;{content.familyMessage}&quot;</blockquote><p className="mt-8 text-sm font-bold text-sky-200">{content.companyName}</p></div><VisualImage label="FAMILY-OWNED & OPERATED" src="/images/home/family-team.svg" className="min-h-80 rounded-xl" /></div></section>}
-    {content.sections.areas && <section className="mx-auto max-w-7xl px-5 py-16 sm:py-24 lg:px-8"><SectionTitle eyebrow="SERVICE AREAS" title="Serving the communities we call home." text="Reliable AC, air duct and dryer vent services throughout Broward County and nearby South Florida communities." /><div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">{content.serviceAreas.filter((area) => area.enabled).map((area) => <a href={`/service-areas/${area.slug}`} key={area.slug} className="rounded-lg border border-sky-100 bg-sky-50 px-4 py-4 text-center text-sm font-bold text-[#082544] transition hover:border-sky-400 hover:bg-white">{area.name}</a>)}</div></section>}
-    <section className="border-y border-slate-200 bg-white"><div className="mx-auto grid max-w-7xl divide-y divide-slate-200 px-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:px-8"><div className="py-6 text-center text-sm font-extrabold text-[#082544]">Licensed & Insured</div><div className="py-6 text-center text-sm font-extrabold text-[#082544]">Florida HVAC License {content.license}</div><div className="py-6 text-center text-sm font-extrabold text-[#082544]">Find us on Google</div></div></section>
-    <section className="bg-sky-500 py-16 text-center text-white sm:py-22"><div className="mx-auto max-w-3xl px-5"><Eyebrow>READY WHEN YOU NEED US</Eyebrow><h2 className="mt-4 font-serif text-3xl font-bold sm:text-4xl">Ready to schedule your AC or ductwork service?</h2><p className="mt-5 text-sky-50">Choose an available appointment online or call our local office to discuss your service needs.</p><div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row"><ActionButton phone>Call {content.phone}</ActionButton><ActionButton light>Book Appointment Online</ActionButton></div></div></section>
-  </main><SiteFooter /></>;
+  const [cityQuery, setCityQuery] = useState("");
+  const [showAllCities, setShowAllCities] = useState(false);
+  const phoneHref = `tel:${content.phone.replace(/\D/g, "")}`;
+  const rank = (title: string) => { const index = priorities.indexOf(title); return index === -1 ? priorities.length : index; };
+  const services = [...content.services].sort((a, b) => rank(a.title) - rank(b.title));
+  const featured = services.filter((service) => priorities.slice(0, 3).includes(service.title));
+  const others = services.filter((service) => !featured.includes(service));
+  const enabledAreas = content.serviceAreas.filter((area) => area.enabled);
+  const query = cityQuery.trim().toLowerCase();
+  const primaryAreas = priorityCities.flatMap((name) => enabledAreas.filter((area) => area.name === name));
+  const visibleAreas = query ? enabledAreas.filter((area) => area.name.toLowerCase().includes(query)) : showAllCities || primaryAreas.length === 0 ? enabledAreas : primaryAreas;
+
+  return (
+    <>
+      <SiteHeader />
+      <main id="main-content" className="overflow-hidden bg-white text-slate-900">
+        <section className="bg-[#102c4c] text-white">
+          <div className="mx-auto grid max-w-7xl lg:grid-cols-[.9fr_1.1fr] lg:items-stretch">
+            <div className="flex flex-col justify-center px-5 py-11 sm:px-8 sm:py-16 lg:py-20">
+              <p className="text-sm font-bold tracking-wide text-sky-200">Top Notch AC Services · South Florida</p>
+              <h1 className="mt-4 max-w-xl text-4xl font-black leading-[1.06] tracking-tight sm:text-5xl lg:text-[3.6rem]">{content.hero.headline}</h1>
+              <p className="mt-5 max-w-lg text-base leading-7 text-slate-200 sm:text-lg">{content.hero.description}</p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row"><Link href="/book-service" className={primary}>Book Appointment Online <span aria-hidden="true" className="ml-2">→</span></Link><a href={phoneHref} className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/60 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Call {content.phone}</a></div>
+              <p className="mt-6 text-sm font-semibold text-sky-100">24/7 emergency service · Same-day appointments when available</p>
+            </div>
+            <div className="relative flex items-center justify-center bg-[#081d34] px-5 pb-6 sm:px-8 lg:px-0 lg:pb-0">
+              <Image src="/images/ac/ac-installation-hero.jpg" alt="HVAC technician checking a residential air conditioning system" width={1200} height={800} sizes="(min-width:1024px) 53vw, 100vw" preload className="h-auto w-full rounded-lg object-contain lg:rounded-none" />
+            </div>
+          </div>
+        </section>
+
+        <section aria-label="Company credentials" className="border-b border-slate-200 bg-white">
+          <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-slate-200 px-5 py-4 text-center sm:grid-cols-4 sm:px-8">
+            {["Licensed & insured", `Florida HVAC license ${content.license}`, "Family-owned & operated", "Serving homes & condos"].map((text) => <p key={text} className="px-3 py-3 text-xs font-bold text-[#102c4c] sm:text-sm">{text}</p>)}
+          </div>
+        </section>
+
+        <section aria-labelledby="services-heading" className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div><h2 id="services-heading" className="text-3xl font-black tracking-tight text-[#102c4c] sm:text-4xl">Complete air conditioning care for your home.</h2><p className="mt-3 max-w-2xl leading-7 text-slate-600">From urgent cooling repairs to new equipment and cleaner ductwork, choose the service you need.</p></div>
+            <Link href="/ac-services" className="shrink-0 text-sm font-extrabold text-[#12355b] hover:text-[#b92335]">All AC services <span aria-hidden="true">→</span></Link>
+          </div>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{featured.map((service) => <ServiceCard key={service.title} service={service} featured />)}</div>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{others.map((service) => <ServiceCard key={service.title} service={service} />)}</div>
+        </section>
+
+        {content.sections.acServices && <section className="bg-slate-50 py-12 sm:py-16">
+          <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-[.75fr_1.25fr] lg:items-center">
+            <div><SectionHeading title="Having an AC problem?" text="Don't ignore performance problems. We diagnose your system and explain the repair options." /><div className="mt-6 flex flex-wrap gap-3"><Link href="/book-service" className={primary}>Schedule AC Service</Link><a href={phoneHref} className={secondary}>Call the office</a></div></div>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{problems.map((problem) => <Link key={problem} href="/ac-repair" className="flex min-h-19 items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white p-4 text-sm font-bold text-[#102c4c] transition hover:border-sky-600 hover:bg-sky-50 focus-visible:outline-2 focus-visible:outline-sky-500">{problem}<span aria-hidden="true">→</span></Link>)}</div>
+          </div>
+        </section>}
+
+        <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
+          <SectionHeading title="What to expect when you book" text="Straightforward communication from your first call to the completion of your service." />
+          <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{steps.map(([title, text], index) => <li key={title} className="border-t-2 border-[#12355b] pt-5"><p className="text-sm font-bold text-[#b92335]">Step {index + 1}</p><h3 className="mt-2 text-lg font-extrabold text-[#102c4c]">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{text}</p></li>)}</ol>
+        </section>
+
+        {content.sections.reviews && <section className="border-y border-slate-200 bg-[#eef5fa] py-10"><div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 sm:px-8 md:flex-row md:items-center md:justify-between"><SectionHeading title="See what our customers say" text="Read customer feedback about Top Notch directly on Google." /><a href={reviewsUrl} target="_blank" rel="noopener noreferrer" className={secondary}>Find Top Notch on Google Maps <span aria-hidden="true" className="ml-2">↗</span></a></div></section>}
+
+        {content.sections.airDuct && <section className="mx-auto grid max-w-7xl gap-8 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-2 lg:items-center">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-slate-100"><Image src="/images/duct/air-duct-cleaning-hero.jpg" alt="Air duct cleaning equipment, registers and ductwork" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-contain" /></div>
+          <div><SectionHeading title="Air duct cleaning, restoration & airflow solutions" text="From inspecting supply and return ducts to using negative-pressure and Rotobrush equipment, we evaluate the system before recommending the appropriate work." /><ul className="mt-5 grid gap-3 text-sm font-semibold text-[#102c4c] sm:grid-cols-2">{["Air duct cleaning", "Coil and blower cleaning", "Duct coating and sealing", "Ductwork repair and replacement", "Indoor air quality", "Air handler service"].map((item) => <li key={item} className="flex items-center gap-2"><span aria-hidden="true" className="text-[#b92335]">✓</span>{item}</li>)}</ul><div className="mt-7 flex flex-wrap gap-3"><Link href="/air-duct-cleaning" className={primary}>Explore Air Duct Cleaning</Link><Link href="/book-service" className={secondary}>Book Online</Link></div></div>
+        </section>}
+
+        <section className="bg-[#102c4c] text-white"><div className="mx-auto grid max-w-7xl gap-5 px-5 py-12 sm:px-8 sm:py-16 md:grid-cols-2"><div className="rounded-xl border border-white/25 p-6 sm:p-8"><h2 className="text-2xl font-black">Ready for a new AC system?</h2><p className="mt-3 leading-7 text-slate-200">Explore replacement options, request an estimate and ask our office about available financing options.</p><Link href="/ac-installation" className="mt-5 inline-flex font-bold text-white underline underline-offset-4 hover:text-sky-200">Explore AC installation →</Link></div><div className="rounded-xl border border-white/25 p-6 sm:p-8"><h2 className="text-2xl font-black">Stay ahead of breakdowns.</h2><p className="mt-3 leading-7 text-slate-200">Schedule a tune-up or ask our office about ongoing preventive maintenance for your system.</p><Link href="/ac-maintenance" className="mt-5 inline-flex font-bold text-white underline underline-offset-4 hover:text-sky-200">Explore AC maintenance →</Link></div></div></section>
+
+        {content.sections.family && <section className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16"><div className="grid gap-6 border-l-4 border-[#b92335] pl-6 sm:pl-8 md:grid-cols-[.8fr_1.2fr] md:items-center"><SectionHeading title="A local, family-owned team" text="Proudly serving South Florida homes and condos." /><div><blockquote className="text-lg font-semibold leading-8 text-[#102c4c]">&ldquo;{content.familyMessage}&rdquo;</blockquote><Link href="/about" className="mt-4 inline-block text-sm font-bold text-[#12355b] underline underline-offset-4">Meet Top Notch</Link></div></div></section>}
+
+        {content.sections.areas && <section className="bg-slate-50 py-14 sm:py-20"><div className="mx-auto max-w-7xl px-5 sm:px-8"><SectionHeading title="Find service in your city" text="Search our South Florida service areas to find local AC and duct cleaning information." /><div className="mt-6 max-w-md"><label htmlFor="city-search" className="mb-2 block text-sm font-bold text-[#102c4c]">City or community</label><input id="city-search" type="search" value={cityQuery} onChange={(event) => setCityQuery(event.target.value)} placeholder="e.g. Pompano Beach" className="min-h-12 w-full rounded-lg border border-slate-300 bg-white px-4 text-base text-[#102c4c] outline-offset-4 focus:border-[#12355b] focus:outline-2 focus:outline-sky-600" /></div><div aria-live="polite" className="mt-5">{visibleAreas.length ? <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">{visibleAreas.map((area) => <Link href={`/service-areas/${area.slug}`} key={area.slug} className="rounded-lg border border-slate-200 bg-white p-3 text-sm font-bold text-[#102c4c] hover:border-sky-600 hover:text-sky-800 focus-visible:outline-2 focus-visible:outline-sky-500">{area.name} <span className="float-right" aria-hidden="true">→</span></Link>)}</div> : <p className="text-sm text-slate-700">No matching city listed. Call <a href={phoneHref} className="font-bold underline">{content.phone}</a> to confirm service availability.</p>}</div><div className="mt-6 flex flex-wrap items-center gap-5">{!query && primaryAreas.length > 0 && enabledAreas.length > primaryAreas.length && <button type="button" onClick={() => setShowAllCities(!showAllCities)} className={secondary}>{showAllCities ? "Show primary cities" : "Show all service areas"}</button>}<Link href="/service-areas" className="text-sm font-bold text-[#12355b] underline underline-offset-4">View service area page</Link></div></div></section>}
+
+        {content.sections.dryerVent && <section className="mx-auto max-w-7xl px-5 py-10 sm:px-8"><div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-8 sm:flex-row sm:items-center"><div><h2 className="text-xl font-black text-[#102c4c]">Also need dryer vent cleaning?</h2><p className="mt-2 text-sm leading-6 text-slate-600">We provide professional dryer vent cleaning and airflow checks for homes and condos.</p></div><Link href="/dryer-vent-cleaning" className={secondary}>Dryer Vent Services</Link></div></section>}
+
+        <section className="mx-auto max-w-7xl px-5 py-12 text-center sm:px-8 sm:py-16"><h2 className="text-3xl font-black tracking-tight text-[#102c4c] sm:text-4xl">Let’s get your home comfortable again.</h2><p className="mt-3 text-slate-600">Choose an available appointment online or speak with our local office.</p><div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row"><Link href="/book-service" className={primary}>Book Appointment Online</Link><a href={phoneHref} className={secondary}>Call {content.phone}</a></div></section>
+      </main>
+      <div className="pb-19 md:pb-0"><SiteFooter /></div>
+      <nav aria-label="Quick contact" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-slate-200 bg-white p-3 pb-[max(.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgba(0,0,0,.08)] md:hidden"><a href={phoneHref} className={secondary}>Call Office</a><Link href="/book-service" className={primary}>Book Online</Link></nav>
+    </>
+  );
 }

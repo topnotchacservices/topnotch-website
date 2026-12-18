@@ -21,7 +21,7 @@ const geistMono = Geist_Mono({
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getSiteContent();
-  return { metadataBase: new URL(productionUrl), title: { default: content.seo.title, template: `%s | ${content.companyName}` }, description: content.seo.description, alternates: { canonical: "/" }, openGraph: { type: "website", siteName: content.companyName, title: content.seo.title, description: content.seo.description, url: productionUrl }, twitter: { card: "summary_large_image", title: content.seo.title, description: content.seo.description } };
+  return { metadataBase: new URL(productionUrl), title: { default: content.seo.title, template: `%s | ${content.companyName}` }, description: content.seo.description, alternates: { canonical: "/" }, openGraph: { type: "website", siteName: content.companyName, title: content.seo.title, description: content.seo.description, url: productionUrl, images: [{ url: "/images/ac/ac-installation-hero.jpg", alt: "Top Notch AC Services air conditioning service" }] }, twitter: { card: "summary_large_image", title: content.seo.title, description: content.seo.description, images: ["/images/ac/ac-installation-hero.jpg"] } };
 }
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {

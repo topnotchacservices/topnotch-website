@@ -20,7 +20,7 @@ export const defaultContent: EditableContent = {
   hero: siteContent.hero,
   familyMessage: siteContent.familyMessage,
   socialLinks: siteContent.socialLinks,
-  seo: { title: "AC Repair, Installation & Air Duct Cleaning | Top Notch South Florida", description: "AC repair, installation, maintenance, air duct cleaning, duct sealing and dryer vent services in Pompano Beach, Fort Lauderdale and South Florida. Book online." },
+  seo: { title: "AC Repair & Air Duct Cleaning | Top Notch AC Services", description: "Local AC repair, AC installation, maintenance and air duct cleaning in Pompano Beach, Fort Lauderdale and South Florida. Book service online or call 954-590-8028." },
   ctas: { primary: "Call Now", secondary: "Book Service" },
   services: homepageServices.map((service) => ({ ...service, description: "Professional service from a local South Florida team." })),
   serviceAreas: defaultServiceAreas,

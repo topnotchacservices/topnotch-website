@@ -6,9 +6,9 @@ export const siteContent = {
   domain: "topnotchdryerventcleaning.com",
   email: "topnotch.acservices@gmail.com",
   hero: {
-    eyebrow: "SOUTH FLORIDA COMFORT SPECIALISTS",
-    headline: "South Florida AC, Air Duct & Dryer Vent Experts",
-    description: "Professional AC repair, installation, maintenance, air duct cleaning and dryer vent services for homes and businesses throughout South Florida.",
+    eyebrow: "SOUTH FLORIDA RESIDENTIAL HVAC SPECIALISTS",
+    headline: "Your Local South Florida Air Conditioning Experts",
+    description: "AC repair, installation, preventive maintenance and professional air duct cleaning for South Florida homes and condos.",
     video: "/videos/topnotch-van-hero.mp4",
     poster: "/images/hero/topnotch-van-hero.png",
   },
@@ -28,10 +28,10 @@ export const navigation = [
 ] as const;
 
 export const homepageServices = [
-  { title: "AC Repair", tag: "DIAGNOSTICS & REPAIRS", href: "/ac-repair", image: "/images/home/ac-repair.svg", color: "from-sky-500 to-blue-800" },
-  { title: "AC Installation", tag: "REPLACEMENT & NEW SYSTEMS", href: "/ac-services", image: "/images/home/ac-installation.svg", color: "from-blue-500 to-[#082544]" },
+  { title: "AC Repair", tag: "DIAGNOSTICS & REPAIRS", href: "/ac-repair", image: "/images/ac/emergency-ac-repair.jpg", color: "from-sky-500 to-blue-800" },
+  { title: "AC Installation", tag: "REPLACEMENT & NEW SYSTEMS", href: "/ac-installation", image: "/images/ac/ac-installation-hero.jpg", color: "from-blue-500 to-[#082544]" },
   { title: "AC Maintenance", tag: "TUNE-UPS & CARE", href: "/ac-maintenance", image: "/images/home/ac-maintenance.svg", color: "from-cyan-500 to-blue-700" },
-  { title: "Air Duct Cleaning", tag: "CLEANER INDOOR AIR", href: "/air-duct-cleaning", image: "/images/home/air-duct-cleaning.svg", color: "from-sky-600 to-[#123f64]" },
+  { title: "Air Duct Cleaning", tag: "CLEANER INDOOR AIR", href: "/air-duct-cleaning", image: "/images/duct/process/create-negative-pressure.jpg", color: "from-sky-600 to-[#123f64]" },
   { title: "Dryer Vent Cleaning", tag: "SAFETY & AIRFLOW", href: "/dryer-vent-cleaning", image: "/images/home/dryer-vent-cleaning.svg", color: "from-blue-700 to-[#061c32]" },
   { title: "Duct Repair & Installation", tag: "AIRFLOW SOLUTIONS", href: "/ac-services", image: "/images/home/duct-repair.svg", color: "from-[#176e9b] to-[#082544]" },
 ] as const;
