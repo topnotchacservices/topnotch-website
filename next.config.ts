@@ -6,6 +6,18 @@ import type { NextConfig } from "next";
 const privateDocumentRoute = "/docs/:token([A-Za-z0-9_-]{43})";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    // Only public pages. Never redirect document, API or admin requests.
+    const pages = ["/", "/about", "/ac-services", "/ac-installation", "/ac-maintenance",
+      "/ac-repair", "/air-duct-cleaning", "/dryer-vent-cleaning", "/book-service",
+      "/contact", "/privacy", "/sms-terms", "/service-areas", "/service-areas/:slug"];
+    return pages.map(source => ({
+      source,
+      has: [{ type: "host" as const, value: "(?:www[.])?topnotch-acservices[.]com" }],
+      destination: "https://www.topnotchdryerventcleaning.com" + source,
+      permanent: true,
+    }));
+  },
   async rewrites() {
     return [{
       source: privateDocumentRoute,
