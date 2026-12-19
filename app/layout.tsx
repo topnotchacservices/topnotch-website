@@ -22,7 +22,7 @@ const geistMono = Geist_Mono({
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getSiteContent();
-  return { metadataBase: new URL(productionUrl), title: { default: content.seo.title, template: `%s | ${content.companyName}` }, description: content.seo.description, alternates: { canonical: "/" }, openGraph: { type: "website", siteName: content.companyName, title: content.seo.title, description: content.seo.description, url: productionUrl, images: [{ url: "/images/home/top-notch-homepage-vans.webp", width: 1200, height: 912, alt: "Top Notch AC Services service vans" }] }, twitter: { card: "summary_large_image", title: content.seo.title, description: content.seo.description, images: ["/images/home/top-notch-homepage-vans.webp"] } };
+  return { metadataBase: new URL(productionUrl), verification: { google: "03XRw85YRImDideJicAIm2i9w_auQBcOpvXSiUT7vNw" }, title: { default: content.seo.title, template: `%s | ${content.companyName}` }, description: content.seo.description, alternates: { canonical: "/" }, openGraph: { type: "website", siteName: content.companyName, title: content.seo.title, description: content.seo.description, url: productionUrl, images: [{ url: "/images/home/top-notch-homepage-vans.webp", width: 1200, height: 912, alt: "Top Notch AC Services service vans" }] }, twitter: { card: "summary_large_image", title: content.seo.title, description: content.seo.description, images: ["/images/home/top-notch-homepage-vans.webp"] } };
 }
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
